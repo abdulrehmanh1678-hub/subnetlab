@@ -1,0 +1,389 @@
+:root {
+  --bg: #f6f8f8;
+  --panel: #ffffff;
+  --text: #13201f;
+  --muted: #5b6b6a;
+  --border: #d9e2e1;
+  --accent: #0f766e;
+  --accent-ink: #ffffff;
+  --net: #0f766e;
+  --net-bg: #ccfbf1;
+  --host: #9a3412;
+  --host-bg: #ffedd5;
+  --ok: #15803d;
+  --bad: #b91c1c;
+  --radius: 12px;
+  --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: #0b1211;
+  --panel: #121c1b;
+  --text: #e3ecea;
+  --muted: #93a5a3;
+  --border: #24332f;
+  --accent: #2dd4bf;
+  --accent-ink: #062a26;
+  --net: #5eead4;
+  --net-bg: #0f3b36;
+  --host: #fdba74;
+  --host-bg: #43230f;
+  --ok: #4ade80;
+  --bad: #f87171;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: var(--accent);
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+}
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  background: var(--panel);
+  padding: 0.5rem 1rem;
+  z-index: 10;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.75rem 1.25rem;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+#tabs {
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+#tabs a {
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 500;
+}
+#tabs a:hover {
+  background: var(--net-bg);
+}
+#tabs a.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.25rem;
+}
+
+h2 {
+  margin: 0.5rem 0 1rem;
+}
+h3 {
+  margin: 0 0 0.75rem;
+  font-family: var(--mono);
+  font-size: 1.05rem;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+}
+
+details.card summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.form-row {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
+}
+.form-row.two {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+.form-row.inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  font-family: var(--mono);
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  width: 100%;
+}
+.form-row.inline select {
+  width: auto;
+}
+input:focus,
+select:focus,
+textarea:focus,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  cursor: pointer;
+}
+button.primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+button.secondary {
+  background: transparent;
+  color: var(--accent);
+}
+
+.muted {
+  color: var(--muted);
+}
+.error {
+  color: var(--bad);
+  font-weight: 600;
+}
+.ok {
+  color: var(--ok);
+  font-weight: 600;
+}
+.bad {
+  color: var(--bad);
+  font-weight: 600;
+}
+
+.notes {
+  margin: 0.5rem 0;
+  padding-left: 1.25rem;
+  color: var(--muted);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.6rem 1.25rem;
+  margin: 0 0 0.75rem;
+}
+.fact dt {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.fact dd {
+  margin: 0;
+  font-family: var(--mono);
+  word-break: break-all;
+}
+
+.bit-table {
+  display: grid;
+  gap: 0.35rem;
+  overflow-x: auto;
+}
+.bit-line {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.bit-label {
+  width: 6rem;
+  flex: none;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.bits {
+  font-family: var(--mono);
+  white-space: nowrap;
+}
+.bit {
+  display: inline-block;
+  padding: 0 1px;
+}
+.bit.net {
+  color: var(--net);
+  background: var(--net-bg);
+}
+.bit.host {
+  color: var(--host);
+  background: var(--host-bg);
+}
+.legend .bit {
+  padding: 0 0.4rem;
+  border-radius: 4px;
+}
+.dot {
+  color: var(--muted);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 0.5rem 0;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.92rem;
+}
+caption {
+  text-align: left;
+  color: var(--muted);
+  padding-bottom: 0.25rem;
+}
+th,
+td {
+  text-align: left;
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+td {
+  font-family: var(--mono);
+}
+
+.meter {
+  display: flex;
+  height: 14px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--host-bg);
+  margin: 0 0 1rem;
+}
+.meter-seg {
+  background: var(--accent);
+  border-right: 2px solid var(--panel);
+}
+
+.drill-progress {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+  color: var(--muted);
+}
+.drill-progress progress {
+  flex: 1;
+  min-width: 140px;
+  accent-color: var(--accent);
+}
+.drill-card .kind {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.drill-card .prompt {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.drill-card.right {
+  border-color: var(--ok);
+}
+.drill-card.wrong {
+  border-color: var(--bad);
+}
+.verdict {
+  font-weight: 700;
+}
+.right .verdict {
+  color: var(--ok);
+}
+.wrong .verdict {
+  color: var(--bad);
+}
+.answer-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.answer-row input {
+  flex: 1;
+  min-width: 200px;
+  width: auto;
+}
+.steps li {
+  margin: 0.2rem 0;
+}
+
+.foot {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  padding: 1rem;
+}
+
+@media (max-width: 600px) {
+  .top {
+    padding: 0.6rem;
+  }
+  main {
+    padding: 0.75rem;
+  }
+  .bit-label {
+    width: 4.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .meter-seg {
+    transition: width 0.25s ease;
+  }
+}

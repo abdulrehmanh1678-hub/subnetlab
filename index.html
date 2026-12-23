@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'; object-src 'none'; base-uri 'self'" />
+    <meta name="description" content="SubnetLab: IPv4 and IPv6 subnet calculator, VLSM planner, supernetting, binary conversion and subnetting practice drills. Runs in your browser." />
+    <title>SubnetLab</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="src/boot.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#app">Skip to content</a>
+    <header class="top">
+      <div class="brand">
+        <img src="assets/favicon.svg" alt="" width="28" height="28" />
+        <span>SubnetLab</span>
+      </div>
+      <nav id="tabs" role="tablist" aria-label="Tools"></nav>
+      <button type="button" id="theme-toggle" class="secondary" aria-pressed="false">Dark mode</button>
+    </header>
+    <main id="app" tabindex="-1">
+      <noscript><p>SubnetLab needs JavaScript to calculate. Nothing you type leaves your browser.</p></noscript>
+    </main>
+    <footer class="foot">
+      <p>Everything runs in your browser. Nothing you type is sent anywhere. <a href="https://github.com/abdulrehmanh1678-hub/subnetlab">Source on GitHub</a></p>
+    </footer>
+  </body>
+</html>
