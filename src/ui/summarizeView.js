@@ -1,5 +1,5 @@
 import { aggregate, formatCIDR, formatIPv4, inSubnet, parseCIDR, parseCIDRList, parseIPv4, rangeToCIDRs, summarize } from '../lib/ipv4.js';
-import { clear, errorBox, facts } from './dom.js';
+import { add, clear, errorBox, facts } from './dom.js';
 
 const n = (x) => x.toLocaleString('en-US');
 
@@ -23,7 +23,7 @@ export function renderSummarize(root, ctx) {
       ctx.setParams({ list: list.value.trim() });
       const s = summarize(blocks);
       const agg = aggregate(blocks);
-      sumOut.append(
+      add(sumOut, 
         facts(h, [
           ['Summary route', formatCIDR(s.network, s.prefix)],
           ['Covers', `${n(s.size)} addresses`, s.exact ? '(exactly the networks given)' : `(${n(s.extra)} extra addresses not in your list)`],
@@ -37,7 +37,7 @@ export function renderSummarize(root, ctx) {
         }),
       );
     } catch (e) {
-      sumOut.append(errorBox(h, e.message));
+      add(sumOut, errorBox(h, e.message));
     }
   };
 
@@ -45,9 +45,9 @@ export function renderSummarize(root, ctx) {
     clear(rangeOut);
     try {
       const blocks = rangeToCIDRs(parseIPv4(start.value), parseIPv4(end.value));
-      rangeOut.append(h('p', {}, h('strong', { text: `${blocks.length} block${blocks.length === 1 ? '' : 's'}: ` }), blocks.map((b) => formatCIDR(b.network, b.prefix)).join(', ')));
+      add(rangeOut, h('p', {}, h('strong', { text: `${blocks.length} block${blocks.length === 1 ? '' : 's'}: ` }), blocks.map((b) => formatCIDR(b.network, b.prefix)).join(', ')));
     } catch (e) {
-      rangeOut.append(errorBox(h, e.message));
+      add(rangeOut, errorBox(h, e.message));
     }
   };
 
@@ -57,9 +57,9 @@ export function renderSummarize(root, ctx) {
       const { address, prefix } = parseCIDR(cNet.value);
       const a = parseIPv4(cAddr.value);
       const yes = inSubnet(a, address, prefix);
-      cOut.append(h('p', { class: yes ? 'ok' : 'bad', text: yes ? `Yes, ${formatIPv4(a)} is inside ${cNet.value.trim()}.` : `No, ${formatIPv4(a)} is outside ${cNet.value.trim()}.` }));
+      add(cOut, h('p', { class: yes ? 'ok' : 'bad', text: yes ? `Yes, ${formatIPv4(a)} is inside ${cNet.value.trim()}.` : `No, ${formatIPv4(a)} is outside ${cNet.value.trim()}.` }));
     } catch (e) {
-      cOut.append(errorBox(h, e.message));
+      add(cOut, errorBox(h, e.message));
     }
   };
 
@@ -67,7 +67,7 @@ export function renderSummarize(root, ctx) {
   for (const el of [start, end]) el.addEventListener('input', ctx.debounce(updateRange));
   for (const el of [cNet, cAddr]) el.addEventListener('input', ctx.debounce(updateContains));
 
-  root.append(
+  add(root, 
     h('h2', { text: 'Supernetting and ranges' }),
     h(
       'section',

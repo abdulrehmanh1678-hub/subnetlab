@@ -183,3 +183,15 @@ describe('drills', () => {
     assert.match(ui.text('#drill-feedback'), /Skipped\. The answer is/);
   });
 });
+
+describe('no stray text', () => {
+  test('no tool ever renders the word "null" or "undefined"', async () => {
+    for (const t of TOOLS) {
+      const ui = mount(`#${t.id}`);
+      assert.doesNotMatch(ui.text(), /\bnull\b|\bundefined\b/, t.id);
+    }
+    const ui = mount('#ipv6');
+    await ui.type('#ipv6-input', '::1');
+    assert.doesNotMatch(ui.text(), /\bnull\b|\bundefined\b/);
+  });
+});

@@ -1,5 +1,5 @@
 import { eui64, ipv6Info, parseIPv6CIDR, splitIPv6 } from '../lib/ipv6.js';
-import { clear, errorBox, facts, table } from './dom.js';
+import { add, clear, errorBox, facts, table } from './dom.js';
 
 /** Format big counts readably: exact below a trillion, as a power of two above. */
 export function bigCount(value, power) {
@@ -21,12 +21,12 @@ export function renderIPv6(root, ctx) {
     try {
       parsed = parseIPv6CIDR(input.value);
     } catch (e) {
-      out.append(errorBox(h, e.message));
+      add(out, errorBox(h, e.message));
       return;
     }
     ctx.setParams({ q: input.value.trim() });
     const info = ipv6Info(parsed.address, parsed.prefix);
-    out.append(
+    add(out, 
       parsed.assumed ? h('ul', { class: 'notes' }, h('li', { text: 'No prefix given, so /128 (a single address) is used.' })) : null,
       h(
         'section',
@@ -55,7 +55,7 @@ export function renderIPv6(root, ctx) {
     for (const p of choices) splitSelect.append(h('option', { value: p, text: `/${p}`, selected: p === current }));
     if (current && choices.includes(current)) {
       const split = splitIPv6(info.network, info.prefix, current, { limit: 64 });
-      out.append(
+      add(out, 
         h(
           'section',
           { class: 'card' },
@@ -73,7 +73,7 @@ export function renderIPv6(root, ctx) {
       const parsed = parseIPv6CIDR(input.value);
       const prefix = parsed.prefix === 64 ? input.value.trim() : 'fe80::/64';
       const r = eui64(mac.value, prefix);
-      euiOut.append(
+      add(euiOut, 
         facts(h, [
           ['Interface ID', r.interfaceId],
           ['Address', r.compressed],
@@ -82,7 +82,7 @@ export function renderIPv6(root, ctx) {
         parsed.prefix === 64 ? null : h('p', { class: 'muted', text: 'Using fe80::/64 because the address above is not a /64.' }),
       );
     } catch (e) {
-      euiOut.append(errorBox(h, e.message));
+      add(euiOut, errorBox(h, e.message));
     }
   };
 
@@ -90,7 +90,7 @@ export function renderIPv6(root, ctx) {
   splitSelect.addEventListener('change', update);
   mac.addEventListener('input', ctx.debounce(updateEui));
 
-  root.append(
+  add(root, 
     h('h2', { text: 'IPv6 calculator' }),
     h('div', { class: 'form-row' }, h('label', { for: 'ipv6-input', text: 'IPv6 address with prefix' }), input, h('label', { for: 'ipv6-split', text: 'Split into subnets' }), splitSelect),
     out,

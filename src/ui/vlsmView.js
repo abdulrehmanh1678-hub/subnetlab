@@ -1,6 +1,6 @@
 import { formatCIDR, formatIPv4 } from '../lib/ipv4.js';
 import { parseRequests, planVLSM } from '../lib/vlsm.js';
-import { clear, downloadText, errorBox, facts, table } from './dom.js';
+import { add, clear, downloadText, errorBox, facts, table } from './dom.js';
 
 const n = (x) => x.toLocaleString('en-US');
 const pct = (x) => `${(x * 100).toFixed(1)}%`;
@@ -30,12 +30,12 @@ export function renderVLSM(root, ctx) {
     try {
       plan = planVLSM(base.value, parseRequests(rows.value));
     } catch (e) {
-      out.append(errorBox(h, e.message));
+      add(out, errorBox(h, e.message));
       return;
     }
     lastPlan = plan;
     ctx.setParams({ base: base.value.trim(), rows: rows.value.trim() });
-    out.append(
+    add(out, 
       plan.warnings.length ? h('ul', { class: 'notes' }, plan.warnings.map((w) => h('li', { text: w }))) : null,
       h(
         'section',
@@ -89,7 +89,7 @@ export function renderVLSM(root, ctx) {
   base.addEventListener('input', ctx.debounce(update));
   rows.addEventListener('input', ctx.debounce(update));
 
-  root.append(
+  add(root, 
     h('h2', { text: 'VLSM planner' }),
     h(
       'div',

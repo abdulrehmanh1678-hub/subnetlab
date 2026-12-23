@@ -1,5 +1,5 @@
 import { DrillSession, KIND_LABELS, LEVELS } from '../lib/drills.js';
-import { clear } from './dom.js';
+import { add, clear } from './dom.js';
 
 export function renderDrills(root, ctx) {
   const { h } = ctx;
@@ -45,14 +45,14 @@ export function renderDrills(root, ctx) {
       }
       feedback(session.answer(answer.value));
     });
-    stage.append(progress(), form);
+    add(stage, progress(), form);
     answer.focus();
   };
 
   const feedback = (r) => {
     clear(stage);
     const next = h('button', { type: 'button', class: 'primary', id: 'drill-next', onclick: ask }, session.asked >= session.length ? 'See results' : 'Next question');
-    stage.append(
+    add(stage, 
       progress(),
       h(
         'div',
@@ -71,7 +71,7 @@ export function renderDrills(root, ctx) {
   const finish = () => {
     clear(stage);
     const s = session.summary();
-    stage.append(
+    add(stage, 
       h(
         'div',
         { class: 'card drill-summary', id: 'drill-summary' },
@@ -94,7 +94,7 @@ export function renderDrills(root, ctx) {
   startBtn.addEventListener('click', start);
   level.addEventListener('change', showBest);
 
-  root.append(
+  add(root, 
     h('h2', { text: 'Practice drills' }),
     h('p', { text: 'Questions are made up fresh each time and every answer comes with the working, so you can learn the method and not just the result.' }),
     h('div', { class: 'form-row inline' }, h('label', { for: 'drill-level', text: 'Level' }), level, h('label', { for: 'drill-length', text: 'Length' }), length, startBtn),

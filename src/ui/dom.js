@@ -81,3 +81,9 @@ export function debounce(fn, ms = 150) {
   };
   return wrapped;
 }
+
+/** Append children, skipping null/false so conditional parts never show as "null". */
+export function add(parent, ...children) {
+  parent.append(...children.flat().filter((c) => c !== null && c !== undefined && c !== false));
+  return parent;
+}

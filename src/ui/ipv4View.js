@@ -7,7 +7,7 @@ import {
   subnetInfo,
   toBinary,
 } from '../lib/ipv4.js';
-import { clear, errorBox, facts, table } from './dom.js';
+import { add, clear, errorBox, facts, table } from './dom.js';
 
 const n = (x) => x.toLocaleString('en-US');
 
@@ -44,7 +44,7 @@ export function renderIPv4(root, ctx) {
     try {
       parsed = parseCIDR(input.value);
     } catch (e) {
-      out.append(errorBox(h, e.message));
+      add(out, errorBox(h, e.message));
       return;
     }
     ctx.setParams({ q: input.value.trim() });
@@ -55,7 +55,7 @@ export function renderIPv4(root, ctx) {
     if (info.isBroadcastAddress) notes.push('This is the broadcast address of its subnet, not a host.');
     if (info.prefix === 31) notes.push('/31 follows RFC 3021: both addresses are usable on a point-to-point link.');
 
-    out.append(
+    add(out, 
       notes.length ? h('ul', { class: 'notes' }, notes.map((t) => h('li', { text: t }))) : null,
       h(
         'section',
@@ -105,7 +105,7 @@ export function renderIPv4(root, ctx) {
     }
     if (current && current > info.prefix && current <= Math.min(32, info.prefix + 10)) {
       const split = splitNetwork(info.network, info.prefix, current, { limit: 256 });
-      out.append(
+      add(out, 
         h(
           'section',
           { class: 'card' },
@@ -130,7 +130,7 @@ export function renderIPv4(root, ctx) {
   input.addEventListener('input', ctx.debounce(update));
   splitSelect.addEventListener('change', update);
 
-  root.append(
+  add(root, 
     h('h2', { text: 'IPv4 subnet calculator' }),
     h(
       'div',

@@ -1,6 +1,6 @@
 import { convertAll, octetBreakdown, parseNumber, PLACE_VALUES } from '../lib/convert.js';
 import { formatIPv4, octets, parseIPv4, prefixToMask, usableHosts, wildcardForPrefix } from '../lib/ipv4.js';
-import { clear, errorBox, facts, table } from './dom.js';
+import { add, clear, errorBox, facts, table } from './dom.js';
 
 export function renderConvert(root, ctx) {
   const { h } = ctx;
@@ -20,9 +20,9 @@ export function renderConvert(root, ctx) {
     clear(numOut);
     try {
       const v = convertAll(parseNumber(number.value, Number(base.value)));
-      numOut.append(facts(h, [['Decimal', v.decimal], ['Binary', v.binary], ['Hex', v.hex], ['Bits needed', String(v.bits)]]));
+      add(numOut, facts(h, [['Decimal', v.decimal], ['Binary', v.binary], ['Hex', v.hex], ['Bits needed', String(v.bits)]]));
     } catch (e) {
-      numOut.append(errorBox(h, e.message));
+      add(numOut, errorBox(h, e.message));
     }
   };
 
@@ -32,14 +32,14 @@ export function renderConvert(root, ctx) {
     try {
       value = parseIPv4(addr.value);
     } catch (e) {
-      addrOut.append(errorBox(h, e.message));
+      add(addrOut, errorBox(h, e.message));
       return;
     }
     const rows = octets(value).map((o, i) => {
       const b = octetBreakdown(o);
       return [`Octet ${i + 1}`, String(o), ...b.bits.map(String), b.sum];
     });
-    addrOut.append(
+    add(addrOut, 
       table(h, ['', 'Value', ...PLACE_VALUES.map(String), 'Sum'], rows),
       facts(h, [['As one 32-bit number', String(value)], ['Hex', '0x' + value.toString(16).toUpperCase().padStart(8, '0')]]),
     );
@@ -54,7 +54,7 @@ export function renderConvert(root, ctx) {
     cheat.push([`/${p}`, formatIPv4(prefixToMask(p)), formatIPv4(wildcardForPrefix(p)), usableHosts(p).toLocaleString('en-US')]);
   }
 
-  root.append(
+  add(root, 
     h('h2', { text: 'Binary and hex' }),
     h(
       'section',
