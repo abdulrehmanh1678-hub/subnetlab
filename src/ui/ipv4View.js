@@ -69,7 +69,7 @@ export function renderIPv4(root, ctx) {
           ['Wildcard mask', formatIPv4(info.wildcard)],
           ['First usable host', formatIPv4(info.firstHost)],
           ['Last usable host', formatIPv4(info.lastHost)],
-          ['Total addresses', n(info.total), `2^${info.hostBits}`],
+          ['Total addresses', n(info.total), `(2^${info.hostBits})`],
           ['Usable hosts', n(info.usable)],
           ['Class', info.addressClass],
           ['Type', info.type.label, info.type.rfc ? `(${info.type.rfc})` : null],
