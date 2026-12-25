@@ -5,7 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'; object-src 'none'; base-uri 'self'" />
     <meta name="description" content="SubnetLab: IPv4 and IPv6 subnet calculator, VLSM planner, supernetting, binary conversion and subnetting practice drills. Runs in your browser." />
-    <title>SubnetLab</title>
+    <title>SubnetLab: IPv4 and IPv6 subnet calculator and drills</title>
+    <!-- Publishing your own copy? Change these addresses to yours. -->
+    <link rel="canonical" href="https://abdulrehmanh1678-hub.github.io/subnetlab/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://abdulrehmanh1678-hub.github.io/subnetlab/" />
+    <meta property="og:title" content="SubnetLab: IPv4 and IPv6 subnet calculator and drills" />
+    <meta property="og:description" content="Subnet calculator, VLSM planner, route summaries and practice drills that show the working for every answer." />
+    <meta property="og:image" content="https://abdulrehmanh1678-hub.github.io/subnetlab/assets/preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The IPv4 calculator showing network, broadcast and host range for 192.168.10.77/26" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/style.css" />
     <script type="module" src="src/boot.js"></script>
@@ -15,12 +26,14 @@
     <header class="top">
       <div class="brand">
         <img src="assets/favicon.svg" alt="" width="28" height="28" />
-        <span>SubnetLab</span>
+        <h1>SubnetLab</h1>
       </div>
       <nav id="tabs" role="tablist" aria-label="Tools"></nav>
       <button type="button" id="theme-toggle" class="secondary" aria-pressed="false">Dark mode</button>
     </header>
     <main id="app" tabindex="-1">
+      <!-- Until the tools load, and for search engines that don't run scripts. -->
+      <p>Work out the network, broadcast address and host range of any IPv4 or IPv6 subnet, plan subnets of different sizes (VLSM), summarise routes, and practise with drills that show the working for every answer.</p>
       <noscript><p>SubnetLab needs JavaScript to calculate. Nothing you type leaves your browser.</p></noscript>
     </main>
     <footer class="foot">

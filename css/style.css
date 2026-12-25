@@ -81,6 +81,10 @@ a {
   font-weight: 700;
   font-size: 1.15rem;
 }
+.brand h1 {
+  margin: 0;
+  font: inherit;
+}
 
 #tabs {
   display: flex;
